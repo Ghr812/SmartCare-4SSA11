@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: f00dc4b0-c783-47ce-8a75-757aa40a9fa0
+
+localResources:
+  collections:
+    - ../SmartCare-MedicalRecord.postman_collection.json
