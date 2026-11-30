@@ -1,0 +1,76 @@
+### Tests du CRUD (IntelliJ : ouvrir ce fichier et cliquer sur ▶ à côté de chaque requête)
+### Directement sur le service : http://localhost:8082
+### Via la gateway         : http://localhost:8080 (remplacer @host)
+
+@host = http://localhost:8082
+
+############################ PHARMACY ############################
+
+### Ajouter une pharmacie  -> 201
+POST {{host}}/api/pharmacies
+Content-Type: application/json
+
+{
+  "name": "Pharmacie Centrale",
+  "address": "Avenue Habib Bourguiba, Tunis",
+  "phone": "+216 71 123 456"
+}
+
+### Afficher toutes les pharmacies -> 200
+GET {{host}}/api/pharmacies
+
+### Afficher une pharmacie (remplacer l'id par celui renvoyé au POST) -> 200 / 404
+GET {{host}}/api/pharmacies/REMPLACER-PAR-ID
+
+### Modifier une pharmacie -> 200 / 404
+PUT {{host}}/api/pharmacies/REMPLACER-PAR-ID
+Content-Type: application/json
+
+{
+  "name": "Pharmacie Centrale Tunis",
+  "address": "12 Avenue Habib Bourguiba, Tunis",
+  "phone": "+216 71 999 888"
+}
+
+### Supprimer une pharmacie -> 204 / 404
+DELETE {{host}}/api/pharmacies/REMPLACER-PAR-ID
+
+### Erreur de validation -> 400
+POST {{host}}/api/pharmacies
+Content-Type: application/json
+
+{ "name": "", "address": "", "phone": "abc" }
+
+############################ MEDICINE ############################
+
+### Ajouter un médicament -> 201
+POST {{host}}/api/medicines
+Content-Type: application/json
+
+{
+  "name": "Doliprane",
+  "dosage": "1000 mg",
+  "price": 3.500
+}
+
+### Afficher tous les médicaments -> 200
+GET {{host}}/api/medicines
+
+### Afficher un médicament -> 200 / 404
+GET {{host}}/api/medicines/REMPLACER-PAR-ID
+
+### Rechercher par mot-clé -> 200
+GET {{host}}/api/medicines/search?keyword=doli
+
+### Modifier un médicament -> 200 / 404
+PUT {{host}}/api/medicines/REMPLACER-PAR-ID
+Content-Type: application/json
+
+{
+  "name": "Doliprane",
+  "dosage": "500 mg",
+  "price": 2.800
+}
+
+### Supprimer un médicament -> 204 / 404
+DELETE {{host}}/api/medicines/REMPLACER-PAR-ID
